@@ -1,20 +1,19 @@
-/* Optional visit and run counter, for a copy of the game you host yourself (GitHub Pages, for example).
-   It is off until you put your GoatCounter site code between the quotes: 'mygame' for mygame.goatcounter.com.
-   It sends the page visit, and which car and course each run used. No times, names or anything typed.
+/* Optional visitor counter with a world map, for a copy of the game you host yourself (GitHub Pages, for example).
+   It is off until you put your Umami website ID between the quotes. The ID is public, not a password.
+   Umami works out each visitor's country and city from their internet address, and sets no cookies.
+   The game adds which car and course each run used, and how it ended. No times, names or anything typed.
    The copy shared from Claude does not need this file: Claude counts its views, and blocks outside counters. */
-const GOATCOUNTER_CODE = '';
+const UMAMI_WEBSITE_ID = '';
 {
-  const queue = [], send = e => window.goatcounter.count(e);
-  const ready = () => !!(window.goatcounter && window.goatcounter.count);
-  const AXA = window.AX = window.AX || {};
-  AXA.track = name => {                                         // does nothing while the code above is empty
-    if (!GOATCOUNTER_CODE) return;
-    try { const e = { path: name, title: name, event: true, no_session: true }; ready() ? send(e) : queue.length < 50 && queue.push(e); } catch {}
+  const queue = [], ready = () => !!(window.umami && window.umami.track), AXA = window.AX = window.AX || {};
+  AXA.track = name => {                                         // does nothing while the ID above is empty
+    if (!UMAMI_WEBSITE_ID) return;
+    try { ready() ? window.umami.track(name) : queue.length < 50 && queue.push(name); } catch {}
   };
-  if (GOATCOUNTER_CODE) {
+  if (UMAMI_WEBSITE_ID) {
     const s = document.createElement('script');
-    s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
-    s.onload = () => { try { while (ready() && queue.length) send(queue.shift()); } catch {} };
+    s.async = true; s.src = 'https://cloud.umami.is/script.js'; s.dataset.websiteId = UMAMI_WEBSITE_ID;
+    s.onload = () => { try { while (ready() && queue.length) window.umami.track(queue.shift()); } catch {} };
     document.head.append(s);                                    // a blocked or failed counter never affects the game
   }
 }
