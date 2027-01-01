@@ -306,6 +306,7 @@ function finish(kind, why) {
   if (result) return; const k = key(), t = clock, total = t + hits * 2, prev = best[k];
   crew.signal(kind === 'ok' ? 'finish' : 'corner', 5);
   result = { kind, t, total, hits, why, missed }; state = 'done'; endT = 1.5;
+  AX.track?.(kind === 'ok' ? 'finish-clean-gates' : sim.blown ? 'finish-blown-engine' : 'finish-dnf');
   (runs[k] = runs[k] || []).push(kind === 'ok' ? fmt(total) + (hits ? ' (+' + hits + ')' : '') : 'DNF');
   result.prev = prev?.t; result.pb = kind === 'ok' && (!prev || total < prev.t);
   if (result.pb) { best[k] = { t: total, raw: t, hits, g: rec }; store.set('best2', best); }
@@ -335,7 +336,7 @@ function tick(dt, inp) {
       if (!(f(px, pz) < 0 && f(sim.x, sim.z) >= 0)) continue;
       const o = (sim.x - g.x) * c - (sim.z - g.z) * s, ok = o >= g.lo && o <= g.hi;
       if (!ok && Math.abs(o) > (n === gate ? 16 : 9)) continue;
-      if (state === 'grid') { state = 'run'; crew.calm(); crew.signal('start', 1.2); thud(880, .2, .12); rec.push(+sim.x.toFixed(2), +sim.z.toFixed(2), +sim.h.toFixed(3)); }
+      if (state === 'grid') { state = 'run'; AX.track?.('run-' + pick.course + '-' + pick.car); crew.calm(); crew.signal('start', 1.2); thud(880, .2, .12); rec.push(+sim.x.toFixed(2), +sim.z.toFixed(2), +sim.h.toFixed(3)); }
       const bad = n - gate + (ok ? 0 : 1); gate = n + 1;
       if (bad && n) { missed += bad; crew.signal('corner', 3.5, sim); thud(240, .3, .2); if (gate < course.gates.length) say(!ok && g.kind === 'slalom' ? 'Wrong side' : 'Missed a gate', 'DNF, but keep driving', 1.8); }
       if (gate === course.gates.length) { thud(880, .3, .3); missed ? finish('dnf', 'Missed ' + missed + (missed > 1 ? ' gates' : ' gate')) : finish('ok'); }

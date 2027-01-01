@@ -55,6 +55,16 @@ Each cone costs 2 seconds. Missing a gate marks the run DNF, but you can drive o
 
 In Automatic, hold the brake at a stop to reverse.
 
+## Counting visits (optional)
+
+If you host the game yourself, it can count visits and runs with [GoatCounter](https://www.goatcounter.com).
+
+1. Create a GoatCounter site and note its code, such as `mygame` in `mygame.goatcounter.com`.
+2. Put the code in `GOATCOUNTER_CODE` at the top of `analytics.js`.
+3. Publish the change, then open your GoatCounter dashboard.
+
+It records page visits, the car and course of each run (`run-devens-gti`), and how runs end (`finish-clean-gates`, `finish-dnf` or `finish-blown-engine`). The game itself sends no lap times or names. It stays off while the code is empty, and it does not work in the copy shared from Claude.
+
 ## Screenshots
 
 | | |
@@ -72,6 +82,7 @@ In Automatic, hold the brake at a stop to reverse.
 | `courses.js` | The four courses and the ideal line through each |
 | `cars3d.js` | Car models and the driver |
 | `people.js` | Flaggers, course workers and timing crew |
+| `analytics.js` | Optional visit counter, off by default |
 | `main.js` | Scene, input, timing, sound and game flow |
 | `tools/robot.js` | Runs a robot driver around every course without graphics: `node tools/robot.js` |
 
