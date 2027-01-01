@@ -60,12 +60,12 @@ In Automatic, hold the brake at a stop to reverse.
 If you host the game yourself, it can count visitors and runs with [Umami](https://umami.is).
 
 1. Create a free Umami Cloud account and add your site.
-2. Copy its website ID into `UMAMI_WEBSITE_ID` at the top of `analytics.js`.
+2. Put its website ID in `UMAMI_WEBSITE_ID` and your web address in `SITE`, at the top of `analytics.js`.
 3. Publish the change, then open your Umami dashboard.
 
 The dashboard shows visits and where they came from. Location is worked out from the visitor's internet address, so it is approximate, and a VPN changes it. The game also records the car and course of each run (`run-devens-gti`) and how runs end (`finish-clean-gates`, `finish-dnf` or `finish-blown-engine`). It sends no lap times or names.
 
-It stays off while the ID is empty, and it does not work in the copy shared from Claude. If you turn it on, tell your visitors.
+Only visits to `SITE` are counted, so testing on your own computer is not. Empty the ID to switch the counter off. While it is on, the title screen tells visitors. It does not work in the copy shared from Claude. If you copy this project, use your own ID.
 
 ## Screenshots
 
